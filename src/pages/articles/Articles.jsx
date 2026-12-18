@@ -1,15 +1,11 @@
 import { NavLink } from 'react-router-dom'
-import { useFetch } from '../../hooks/useFetch'
-
+import db from '../../../data/db.json'
 
 function Articles() {
-    const {data:articles, isPending, error} = useFetch('http://localhost:3000/articles')
+  const articles = db.articles
 
   return (
     <div className='article-container'>
-        {isPending && <h3>Loading...</h3>}
-        {error && <h3>{error}</h3>}
-        
         {articles && articles.map((article) => {
             return(
                 <div className='card' key={article.id}>
